@@ -1,0 +1,11 @@
+[package]
+name = "andromeda-ffi"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-engine = { path = "../../crates/andromeda-engine" }
+
+[lints]
+workspace = true

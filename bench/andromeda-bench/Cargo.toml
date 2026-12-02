@@ -1,0 +1,12 @@
+[package]
+name = "andromeda-bench"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-core = { path = "../../crates/andromeda-core" }
+andromeda-kernels = { path = "../../crates/andromeda-kernels" }
+
+[lints]
+workspace = true

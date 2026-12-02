@@ -1,0 +1,13 @@
+[package]
+name = "andromeda-quant"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-core = { path = "../../crates/andromeda-core" }
+andromeda-kernels = { path = "../../crates/andromeda-kernels" }
+andromeda-format = { path = "../../crates/andromeda-format" }
+
+[lints]
+workspace = true

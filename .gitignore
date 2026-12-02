@@ -1,0 +1,6 @@
+/target
+.DS_Store
+*.gguf
+*.safetensors
+/reference/.venv
+docs/

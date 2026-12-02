@@ -1,0 +1,13 @@
+[package]
+name = "andromeda-models"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-core = { path = "../../crates/andromeda-core" }
+andromeda-graph = { path = "../../crates/andromeda-graph" }
+andromeda-gguf = { path = "../../crates/andromeda-gguf" }
+
+[lints]
+workspace = true

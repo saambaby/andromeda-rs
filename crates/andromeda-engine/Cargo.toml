@@ -1,0 +1,14 @@
+[package]
+name = "andromeda-engine"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-core = { path = "../../crates/andromeda-core" }
+andromeda-graph = { path = "../../crates/andromeda-graph" }
+andromeda-models = { path = "../../crates/andromeda-models" }
+andromeda-tokenizer = { path = "../../crates/andromeda-tokenizer" }
+
+[lints]
+workspace = true
