@@ -1,0 +1,11 @@
+[package]
+name = "andromeda-format"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-core = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "andromeda-graph"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-core = { workspace = true }
+andromeda-kernels = { workspace = true }
+
+[lints]
+workspace = true

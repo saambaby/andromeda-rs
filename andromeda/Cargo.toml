@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "core",
+    "kernels",
+    "gguf",
+    "format",
+    "graph",
+    "tokenizer",
+    "models",
+    "engine",
+    "quant",
+    "metal",
+    "ffi",
+    "cli",
+    "bench",
+    "diff",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+andromeda-core = { path = "core" }
+andromeda-kernels = { path = "kernels" }
+andromeda-gguf = { path = "gguf" }
+andromeda-format = { path = "format" }
+andromeda-graph = { path = "graph" }
+andromeda-tokenizer = { path = "tokenizer" }
+andromeda-models = { path = "models" }
+andromeda-engine = { path = "engine" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

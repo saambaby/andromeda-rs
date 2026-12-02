@@ -20,26 +20,38 @@ An on-device LLM inference engine written in Rust.
 - **Every result is reproducible.** Each row records the commit, the pinned llama.cpp tag, the device, the backend, the thread count, the model and quant, and the depth.
 - **`unsafe` is contained.** It appears only in `kernels`, `gguf`, `format`, `metal` and `ffi`. Every `unsafe` block carries a `// SAFETY:` comment.
 
+## Repository layout
+
+```
+andromeda/      Rust workspace (Cargo.toml, Cargo.lock, rust-toolchain.toml)
+andromeda-cli/  npm wrapper that launches the native `andromeda` binary
+sdk/flutter/    Flutter plugin and example app, built on andromeda-ffi
+apps/           Host apps (ios-runner for on-device tests)
+reference/      Python scripts for PyTorch golden dumps
+results/        Benchmark logs, baselines and device notes
+vendor/         llama.cpp submodule, pinned to a release tag
+```
+
 ## Workspace
+
+Crate folders under `andromeda/` drop the prefix (`andromeda/core`), while package names keep it (`andromeda-core`). Internal path dependencies are declared once in `[workspace.dependencies]` and crates use `{ workspace = true }`.
 
 | Crate | Purpose |
 |---|---|
-| [`andromeda-core`](crates/andromeda-core) | `DType`, `Shape`, tensor views and errors |
-| [`andromeda-kernels`](crates/andromeda-kernels) | Scalar reference and NEON kernels, plus the backend trait |
-| [`andromeda-gguf`](crates/andromeda-gguf) | GGUF reader (mmap, metadata, tensor index, quant block types) |
-| [`andromeda-format`](crates/andromeda-format) | Own weight format: writer and mmap reader |
-| [`andromeda-graph`](crates/andromeda-graph) | Eager ops, then a plan/execute graph, arena and KV cache |
-| [`andromeda-tokenizer`](crates/andromeda-tokenizer) | Byte-level BPE, SentencePiece and chat templates |
-| [`andromeda-models`](crates/andromeda-models) | Model architectures (Qwen3, Llama, Gemma 3) |
-| [`andromeda-engine`](crates/andromeda-engine) | `Model` trait, generate/stream, sampling, speculative decoding |
-| [`andromeda-quant`](crates/andromeda-quant) | Own quantizer: rotation, codebooks and calibration |
-| [`andromeda-metal`](crates/andromeda-metal) | Metal backend and shaders |
-| [`andromeda-ffi`](crates/andromeda-ffi) | C ABI used by the Flutter app |
-| [`andromeda-cli`](crates/andromeda-cli) | `andromeda run`, `bench`, `ppl` and `quantize` |
-| [`andromeda-bench`](bench/andromeda-bench) | Microbenchmarks and a llama-bench-style pp/tg benchmark |
-| [`andromeda-diff`](bench/andromeda-diff) | Differential tests against ggml |
-
-Other directories: `flutter/` (Flutter plugin and example app), `apps/ios-runner/` (iOS host for on-device tests), `reference/` (Python scripts for PyTorch golden dumps), `results/` (benchmark logs, baselines and device notes) and `vendor/llama.cpp` (git submodule pinned to a release tag).
+| [`andromeda-core`](andromeda/core) | `DType`, `Shape`, tensor views and errors |
+| [`andromeda-kernels`](andromeda/kernels) | Scalar reference and NEON kernels, plus the backend trait |
+| [`andromeda-gguf`](andromeda/gguf) | GGUF reader (mmap, metadata, tensor index, quant block types) |
+| [`andromeda-format`](andromeda/format) | Own weight format: writer and mmap reader |
+| [`andromeda-graph`](andromeda/graph) | Eager ops, then a plan/execute graph, arena and KV cache |
+| [`andromeda-tokenizer`](andromeda/tokenizer) | Byte-level BPE, SentencePiece and chat templates |
+| [`andromeda-models`](andromeda/models) | Model architectures (Qwen3, Llama, Gemma 3) |
+| [`andromeda-engine`](andromeda/engine) | `Model` trait, generate/stream, sampling, speculative decoding |
+| [`andromeda-quant`](andromeda/quant) | Own quantizer: rotation, codebooks and calibration |
+| [`andromeda-metal`](andromeda/metal) | Metal backend and shaders |
+| [`andromeda-ffi`](andromeda/ffi) | C ABI used by the Flutter app |
+| [`andromeda-cli`](andromeda/cli) | `andromeda run`, `bench`, `ppl` and `quantize` |
+| [`andromeda-bench`](andromeda/bench) | Microbenchmarks and a llama-bench-style pp/tg benchmark |
+| [`andromeda-diff`](andromeda/diff) | Differential tests against ggml |
 
 ### Dependency direction
 
@@ -52,11 +64,12 @@ core ← kernels ← graph ← models ← engine ← { ffi, cli }
 ## Building
 
 ```sh
+cd andromeda
 cargo build --release
 cargo test
 ```
 
-The toolchain is pinned in `rust-toolchain.toml` and currently uses nightly. Release builds use fat LTO and a single codegen unit.
+The toolchain is pinned in `andromeda/rust-toolchain.toml` and currently uses nightly. Release builds use fat LTO and a single codegen unit.
 
 ## Benchmarking
 

@@ -1,0 +1,11 @@
+[package]
+name = "andromeda-ffi"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+andromeda-engine = { workspace = true }
+
+[lints]
+workspace = true

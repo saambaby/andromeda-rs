@@ -1,0 +1,20 @@
+{
+  "name": "andromeda-cli",
+  "version": "0.0.0-dev",
+  "private": true,
+  "description": "On-device LLM inference engine. npm wrapper around the native andromeda binary.",
+  "bin": {
+    "andromeda": "bin/andromeda.js"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=16"
+  },
+  "files": [
+    "bin/andromeda.js",
+    "vendor"
+  ],
+  "scripts": {
+    "stage": "python3 scripts/stage_native.py"
+  }
+}
